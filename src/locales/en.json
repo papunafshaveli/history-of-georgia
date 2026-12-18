@@ -116,6 +116,8 @@
   "other_apps_drosha_description": "Guess the flag",
   "other_apps_krossi_accessibility": "Open the Krossi store page",
   "other_apps_drosha_accessibility": "Open the Drosha store page",
+  "other_apps_litclub_description": "Test your knowledge",
+  "other_apps_litclub_accessibility": "Open the LitClub store page",
 
   "game_share_message": "I scored {score} on History of Georgia! Can you beat me?",
 

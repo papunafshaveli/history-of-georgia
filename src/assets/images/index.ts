@@ -22,3 +22,4 @@ export const HofGeLogo = require("./hofGeLogo.png");
 export const EmptyStateImg = require("./empty-state-img.png");
 export const KrossiIcon = require("./other-apps/krossi-icon.png");
 export const DroshaIcon = require("./other-apps/drosha-icon.png");
+export const LitClubIcon = require("./other-apps/litclub-icon.png");
