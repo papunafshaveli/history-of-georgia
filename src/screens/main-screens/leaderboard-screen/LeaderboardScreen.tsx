@@ -21,6 +21,7 @@ import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { AppText, ConfirmNameModal, EmptyState } from "@/src/components";
 import { IS_ANDROID, IS_IOS } from "@/src/constants";
 import { getAdjustedWidth } from "@/src/helpers";
+import { showToast } from "@/src/helpers/showToast";
 import {
   useAppTheme,
   useAuth,
@@ -42,10 +43,13 @@ import { getStyles } from "./styles";
 
 const PODIUM_MIN_ENTRIES = 3;
 
+// Android's native toast; elsewhere (iOS, where Apple sign-in lives) the in-app toast.
 const showSignInFailureToast = (message: string) => {
   if (IS_ANDROID) {
     ToastAndroid.show(message, ToastAndroid.SHORT);
+    return;
   }
+  showToast({ type: "error", text1: message });
 };
 
 type ProviderButtonProps = {

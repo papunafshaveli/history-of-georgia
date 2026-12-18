@@ -177,6 +177,12 @@ A staging file separates drafts from production data.
 
 `data-draft.json` is checked into git (small file, version-controlled visibility into pending content).
 
+### Georgian content guidelines
+
+- Write ordinal numbers in Georgian words for ruler names and centuries in all new player-facing text, including answer options, hints, and historical topics. Use no Roman numerals so Georgian screen readers can read the ordinals aloud.
+- Build each association question around related scenes, objects, or episodes. Read all the clues together and check that they point to one of the four options. Use an exact date or a direct biographical detail in the optional hint when it helps.
+- Verify every clue against a source and check that the wording does not imply a detail the source cannot support.
+
 ## Implementation Footprint
 
 One-time engineering work:
