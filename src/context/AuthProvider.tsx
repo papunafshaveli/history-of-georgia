@@ -30,6 +30,7 @@ import { auth } from "@/firebase";
 import { IS_IOS } from "@/src/constants/platform";
 import { logger } from "@/src/helpers/logger";
 import { showToast } from "@/src/helpers/showToast";
+import { linkOrSignIn } from "@/src/services/auth-link";
 import {
   retagPushToken,
   unregisterNotifications,
@@ -328,23 +329,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         rawNonce,
       });
 
-      const current = auth.currentUser;
-      let signedIn;
-      let wasFirstLink = false;
-      if (current) {
-        try {
-          signedIn = await linkWithCredential(current, credential);
-          wasFirstLink = true;
-        } catch (err) {
-          if (hasErrorCode(err, "auth/credential-already-in-use")) {
-            signedIn = await signInWithCredential(auth, credential);
-          } else {
-            throw err;
-          }
-        }
-      } else {
-        signedIn = await signInWithCredential(auth, credential);
-      }
+      const { signedIn, wasFirstLink } = await linkOrSignIn(
+        auth,
+        auth.currentUser,
+        credential,
+        OAuthProvider.credentialFromError,
+      );
 
       bumpAuthVersion();
 
