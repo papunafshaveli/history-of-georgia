@@ -190,7 +190,7 @@ All components live in `src/components/<folder>/<File>.tsx` and are barrel-expor
 | `SettingToggle` | Icon + label + switch row (`iconName`, `label`, `value`, `onValueChange`) |
 | `StatisticsCard` | Card with icon + numeric title + description (`iconName`, `title`, `description`) |
 | `DifficultyRing` | Animated ring selector for easy/medium/hard (`selectedDifficulty`, `onDifficultyChange`) |
-| `OtherAppsCarousel` | Main-menu peek carousel for user-initiated discovery of Krossi and Drosha; opens the platform-specific store page |
+| `OtherAppsCarousel` | Main-menu peek carousel for user-initiated discovery of LitClub, Krossi and Drosha; opens the platform-specific store page |
 | `ScoreChangeIndicator` | Reanimated "+N" floater that overlays the score on correct answers; props `value` (points earned, null when idle) + `changeKey` (incrementing trigger) |
 | `SearchInput` | Text input with search icon (`placeholder`, `value`, `onChangeText`) |
 
@@ -716,6 +716,11 @@ iOS 1.0.24 (delivered to App Store Connect), Android versionCode 24.**
 - After 2.2.0 is live on both stores: `app_config/version.latestVersion` → `"2.2.0"`;
   `minSupportedVersion` stays `"2.0.0"`.
 - Store "What's new" text: [`docs/release/RELEASE_NOTES_2.2.0.md`](./docs/release/RELEASE_NOTES_2.2.0.md).
+- Store builds: iOS 1.0.25, Android versionCode 25 (commit `1859b92`, 2026-11-20).
+- **Production OTAs (runtime 2.2.0):**
+  - 2026-12-19 — LitClub added as the first card of the "other apps" carousel.
+    iOS `01a28abf-5aa2-7e2e-b456-fd1cf5df34ee` (group `9d84428a-41ac-4f97-85ff-4ba1b623c884`),
+    Android `01a28ac0-2bb5-7732-945d-554e81d96d59` (group `25e5fe0b-ee22-4153-8ecf-bb13f765aec7`).
 
 **v2.1.0 (Expo SDK 57) LIVE on both stores** — Google Play 2026-09-04, App Store 2026-09-05. The
 notes below are the 2026-09-04 submission snapshot.

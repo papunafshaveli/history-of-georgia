@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 
-import { DroshaIcon, KrossiIcon } from "@/src/assets";
+import { DroshaIcon, KrossiIcon, LitClubIcon } from "@/src/assets";
 import GradientWrapper from "@/src/components/gradient-wrapper/GradientWrapper";
 import { AppText } from "@/src/components/text";
 import { IS_IOS } from "@/src/constants";
@@ -27,6 +27,7 @@ const NEXT_CARD_PEEK = 88;
 const TITLE_ARROW_SIZE = 18;
 
 enum OtherAppId {
+  LITCLUB = "litclub",
   KROSSI = "krossi",
   DROSHA = "drosha",
 }
@@ -49,6 +50,10 @@ type OtherApp = {
 const KROSSI_PLAY_URL =
   "https://play.google.com/store/apps/details?id=ge.papunamachurishvili.krossi&referrer=utm_source%3Dhistoryofgeorgia_app%26utm_medium%3Dcrosspromo%26utm_campaign%3Dgrowth90";
 
+const LITCLUB_APP_STORE_URL = "https://apps.apple.com/app/id6839288921";
+const LITCLUB_PLAY_URL =
+  "https://play.google.com/store/apps/details?id=com.papunafshaveli.literature";
+
 const OtherAppsCarousel = () => {
   const t = useTranslation();
   const { colors } = useAppTheme();
@@ -59,6 +64,21 @@ const OtherAppsCarousel = () => {
 
   const apps = useMemo<OtherApp[]>(
     () => [
+      {
+        id: OtherAppId.LITCLUB,
+        name: "ლიტკლუბი",
+        description: t.other_apps_litclub_description,
+        accessibilityLabel: t.other_apps_litclub_accessibility,
+        icon: LitClubIcon,
+        ios: {
+          appUrl: LITCLUB_APP_STORE_URL,
+          webUrl: LITCLUB_APP_STORE_URL,
+        },
+        android: {
+          appUrl: LITCLUB_PLAY_URL,
+          webUrl: LITCLUB_PLAY_URL,
+        },
+      },
       {
         id: OtherAppId.KROSSI,
         name: "Krossi",
@@ -97,6 +117,8 @@ const OtherAppsCarousel = () => {
       t.other_apps_drosha_description,
       t.other_apps_krossi_accessibility,
       t.other_apps_krossi_description,
+      t.other_apps_litclub_accessibility,
+      t.other_apps_litclub_description,
     ],
   );
 
